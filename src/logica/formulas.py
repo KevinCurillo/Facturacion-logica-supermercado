@@ -25,6 +25,18 @@ class Formula(ABC):
     def __repr__(self) -> str:
         return f"{self.__class__.__name__}({self})"
 
+    def es_equivalente_a(self, otra: "Formula") -> bool:
+        """Verifica si esta fórmula es lógicamente equivalente a otra en todas las valuaciones."""
+        vars_totales = sorted(self.variables() | otra.variables())
+        n = len(vars_totales)
+        for i in range(2 ** n):
+            valuacion = {
+                var: (((i >> (n - 1 - j)) & 1) == 0)
+                for j, var in enumerate(vars_totales)
+            }
+            if self.evaluar(valuacion) != otra.evaluar(valuacion):
+                return False
+        return True
 
 class Var(Formula):
     """Representa una variable proposicional atómica (ej. 'a', 'i', 'f', 'D5')."""
