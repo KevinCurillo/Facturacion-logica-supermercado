@@ -1,4 +1,4 @@
-"""Reglas de facturación. Ejecutar con python -m src.logica.reglas."""
+"""Reglas de facturación."""
 
 from dataclasses import dataclass
 from typing import Iterable
