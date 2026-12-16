@@ -3,7 +3,8 @@
 from dataclasses import dataclass
 from typing import Iterable
 
-from .formulas import And, Formula, Implica, Not, Var
+#from .formulas import And, Formula, Implica, Not, Var  -------> ERROR ANTIGUO (Jose)
+from .logica.formulas import And, Formula, Implica, Not, Var
 
 
 @dataclass(frozen=True)
@@ -27,13 +28,27 @@ R2 = Regla(
     "Si f es verdadera y p es falsa, debe cumplirse D5.",
 )
 
+#R3 = Regla(
+    #"R3", "Requisito de D5", Implica(Var("D5"), Var("f")),
+    #"Para aplicar D5 se requiere que f sea verdadera.",
+#)
+#R4 = Regla(
+    #"R4", "Incompatibilidad", Implica(Var("p"), Not(Var("D5"))),
+    #"Si se cumple p, no se puede aplicar D5.",
+#)
+
+##SOLUCION ERROR REGLAS 3 y 4##
+
 R3 = Regla(
-    "R3", "Requisito de D5", Implica(Var("D5"), Var("f")),
-    "Para aplicar D5 se requiere que f sea verdadera.",
+    "R3", "IVA tarifa cero",
+    Implica(Var("t"), Var("z")),
+    "Si el producto tiene tarifa cero, su IVA debe ser 0%.",
 )
+
 R4 = Regla(
-    "R4", "Incompatibilidad", Implica(Var("p"), Not(Var("D5"))),
-    "Si se cumple p, no se puede aplicar D5.",
+    "R4", "Restricción de alcohol",
+    Implica(Var("e"), Var("m")),
+    "Si existe alcohol en el carrito, el cliente debe ser mayor de edad.",
 )
 
 

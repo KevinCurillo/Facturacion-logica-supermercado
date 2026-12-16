@@ -85,7 +85,10 @@ class Factura:
             reglas_compra.append(R4)
 
         motor = MotorReglas(reglas_compra)
-        self.resultados = motor.evaluar_todas(self.valuacion)
+        #self.resultados = motor.evaluar_todas(self.valuacion) ---> ERROR ANTIGUO
+        grupos = motor.evaluar_todas(self.valuacion)
+        self.resultados = {codigo: True for codigo in grupos["cumplidas"]}
+        self.resultados.update({codigo: False for codigo in grupos["violadas"]})
 
     def calcular_linea(self, producto):
         """Aplica R2 (descuento) y R3 (IVA) a un producto del carrito."""
@@ -93,7 +96,8 @@ class Factura:
         descuento = 0.0
         if self.config.regla_activa("R2"):
             valuacion_r2 = {"f": self.cliente.tiene_tarjeta, "p": producto.promo}
-            if regla_exige(R2, valuacion_r2, "d"):
+            #if regla_exige(R2, valuacion_r2, "d"): ----> ERROR ANTIGUO
+            if regla_exige(R2, valuacion_r2, "D5"):
                 descuento = self.config.descuento_fidelidad
 
         # R3: t → z
