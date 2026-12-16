@@ -1,0 +1,17 @@
+{
+  "limite_identificacion": 50.00,
+  "iva_general": 0.15,
+  "descuento_fidelidad": 0.05,
+  "reglas_activas": ["R1", "R2", "R3", "R4"],
+  "catalogo": [
+    {"nombre": "Arroz 2 kg",          "precio": 2.80,  "tarifa0": true,  "promo": false, "alcohol": false},
+    {"nombre": "Leche 1 L",           "precio": 1.05,  "tarifa0": true,  "promo": false, "alcohol": false},
+    {"nombre": "Huevos (cubeta 30)",  "precio": 4.50,  "tarifa0": true,  "promo": true,  "alcohol": false},
+    {"nombre": "Pan (funda)",         "precio": 1.50,  "tarifa0": true,  "promo": false, "alcohol": false},
+    {"nombre": "Detergente 1 kg",     "precio": 4.75,  "tarifa0": false, "promo": false, "alcohol": false},
+    {"nombre": "Gaseosa 3 L",         "precio": 2.60,  "tarifa0": false, "promo": true,  "alcohol": false},
+    {"nombre": "Chocolate 100 g",     "precio": 2.10,  "tarifa0": false, "promo": false, "alcohol": false},
+    {"nombre": "Cerveza (six pack)",  "precio": 7.50,  "tarifa0": false, "promo": false, "alcohol": true},
+    {"nombre": "Vino tinto 750 ml",   "precio": 12.00, "tarifa0": false, "promo": true,  "alcohol": true}
+  ]
+}
