@@ -132,14 +132,7 @@ with pestana_tablas:
     regla = reglas[codigo]
     st.write("**" + regla.codigo + " — " + regla.nombre + "**: " + str(regla.formula))
 
-    # Orden de las columnas igual al del informe (por ejemplo, R2: f, p, D5)
-    orden_variables = {
-        "R1": ["a", "i"],
-        "R2": ["f", "p", "D5"],
-        "R3": ["t", "z"],
-        "R4": ["e", "m"],
-    }
-    tabla_verdad = TablaVerdad(regla.formula, orden_variables[codigo])
+    tabla_verdad = TablaVerdad(regla.formula)
     filas = tabla_verdad.generar()
 
     tabla = []
