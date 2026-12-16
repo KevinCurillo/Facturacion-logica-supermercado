@@ -1,4 +1,10 @@
+"""
+Mide el tiempo de TablaVerdad.generar() para 2, 4, 8, 12 y 16 variables.
 
+Se ejecuta desde la carpeta raíz del proyecto:
+    python -m scripts.medir_tiempos
+Los resultados se guardan en scripts/resultados_tiempos.csv.
+"""
 from time import perf_counter
 from statistics import mean
 from src.logica.formulas import Var, And
@@ -46,7 +52,7 @@ for n in [2, 4, 8, 12, 16]:
 
 print("-" * 55)
 
-with open("resultados_tiempos.csv", "w", newline="") as archivo:
+with open("scripts/resultados_tiempos.csv", "w", newline="") as archivo:
     escritor = csv.writer(archivo)
     escritor.writerow(["Variables", "Filas", "Tiempo_ms"])
     escritor.writerows(resultados)
