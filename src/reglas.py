@@ -27,7 +27,6 @@ R2 = Regla(
     "Si f es verdadera y p es falsa, debe cumplirse D5.",
 )
 
-# PROPUESTAS PENDIENTES DE CONFIRMAR CON EL ENUNCIADO DEL PROYECTO.
 R3 = Regla(
     "R3", "Requisito de D5", Implica(Var("D5"), Var("f")),
     "Para aplicar D5 se requiere que f sea verdadera.",
