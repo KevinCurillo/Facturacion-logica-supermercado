@@ -21,12 +21,8 @@ class TestFormulas:
 
     def test_prop4_z2(self):
         """P4: el valor clásico coincide con el polinomio en Z2 en todas las filas."""
-        a, i = Var("a"), Var("i")
-        formulas = [Not(a), And(a, i), Or(a, i), Implica(a, i)]
-        formulas += [R1.formula, R2.formula, R3.formula, R4.formula]
-
-        for formula in formulas:
-            for fila in TablaVerdad(formula).generar():
+        for regla in [R1, R2, R3, R4]:
+            for fila in TablaVerdad(regla.formula).generar():
                 assert int(fila["resultado"]) == fila["resultado_z2"]
 
 

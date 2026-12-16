@@ -28,7 +28,7 @@ R1 = Regla(
 
 # R2: (f ∧ ¬p) → D5, evaluada para cada producto del carrito
 R2 = Regla(
-    "R2", "Descuento por tarjeta", Implica(And(Var("f"), Not(Var("p"))), Var("D5")),
+    "R2", "Condición para D5", Implica(And(Var("f"), Not(Var("p"))), Var("D5")),
     "Si el cliente tiene tarjeta (f) y el producto no está en promoción (p), "
     "se aplica el descuento del 5 % (D5).",
 )
