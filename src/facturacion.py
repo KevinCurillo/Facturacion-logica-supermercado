@@ -30,9 +30,9 @@ def regla_exige(regla, valuacion, variable):
     Se prueba la regla poniendo esa variable en Falso:
     si la regla se viola, quiere decir que la regla exige que sea Verdadero.
 
-    Ejemplo con R2 = (f ∧ ¬p) → d:
+    Ejemplo con R2 = (f ∧ ¬p) → D5:
       cliente con tarjeta (f = V) y producto sin promoción (p = F).
-      Con d = F la regla da F (se viola), entonces el descuento es obligatorio.
+      Con D5 = F la regla da F (se viola), entonces el descuento es obligatorio.
     """
     prueba = dict(valuacion)   # copia para no cambiar la original
     prueba[variable] = False
@@ -85,18 +85,18 @@ class Factura:
             reglas_compra.append(R4)
 
         motor = MotorReglas(reglas_compra)
-        #self.resultados = motor.evaluar_todas(self.valuacion) ---> ERROR ANTIGUO
+        # El motor agrupa las reglas en "cumplidas" y "violadas";
+        # aquí se pasa a la forma {"R1": True, "R4": False}.
         grupos = motor.evaluar_todas(self.valuacion)
         self.resultados = {codigo: True for codigo in grupos["cumplidas"]}
         self.resultados.update({codigo: False for codigo in grupos["violadas"]})
 
     def calcular_linea(self, producto):
         """Aplica R2 (descuento) y R3 (IVA) a un producto del carrito."""
-        # R2: (f ∧ ¬p) → d
+        # R2: (f ∧ ¬p) → D5
         descuento = 0.0
         if self.config.regla_activa("R2"):
             valuacion_r2 = {"f": self.cliente.tiene_tarjeta, "p": producto.promo}
-            #if regla_exige(R2, valuacion_r2, "d"): ----> ERROR ANTIGUO
             if regla_exige(R2, valuacion_r2, "D5"):
                 descuento = self.config.descuento_fidelidad
 
